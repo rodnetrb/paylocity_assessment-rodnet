@@ -39,19 +39,19 @@ PYLCTY_ASSESSMENT-RODNET
 
 ## Initial Coverage
 
-Non-exhaustive, escencial test:
+Exhaustive, functional and escencial test:
 
 - **Functional**
   - API: Employee creation and data validation .
   - UI: Login y Employee creation.
 - **Boundaries**
   - Business calc according paycheck and deductions 
-- **Negativas**
+- **Negative**
   - API: invalid payload 
   - UI: Invalid login sys fedback.
   - UI: Required fields
-- **Salary mutability check (bug detection)**
-  - API: Test POST and PUT
+- **Salary, Gross Pay, Benefits Cost mutability check (bug detection)**
+  - API: Test GET, POST, DELETE, PUT
 - **Non-functional (basic)**
   - API: Performance
 
