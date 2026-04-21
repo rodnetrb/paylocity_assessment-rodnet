@@ -1,0 +1,56 @@
+{
+
+  "name": "benefits-playwright-validation",
+
+  "version": "0.0.1",
+
+  "description": "Playwright TypeScript test suite for UI and API validations",
+
+  "main": "app.js",
+
+  "scripts": {
+
+    "test": "echo \"Error: no test specified\" && exit 1",
+
+    "pw:test": "playwright test",
+
+    "pw:test:ui": "playwright test --project=ui-chromium",
+
+    "pw:test:api": "playwright test --project=api",
+
+    "pw:report": "playwright show-report",
+
+    "typecheck": "tsc --noEmit"
+
+  },
+
+  "author": "Rodrigo Rodriguez",
+
+  "license": "MIT",
+
+  "dependencies": {
+
+    "colors": "^1.4.0",
+
+    "yargs": "^17.1.1"
+
+  },
+
+  "devDependencies": {
+
+    "@playwright/test": "^1.58.2",
+
+    "@types/node": "^22.13.10",
+
+    "dotenv": "^16.6.1",
+
+    "nodemon": "^3.1.14",
+
+    "ts-node": "^10.9.2",
+
+    "typescript": "^5.8.2"
+
+  }
+
+}
+

@@ -1,0 +1,119 @@
+
+
+
+                   ***********************  ### BUG REPORT ###  ************************
+
+
+
+_________________________________________________________________________________________________________
+UI | Findings 
+
+----------------------------------------------------------------------------------------------------------
+Title: Bug_1
+Description: UI | Missmatch labels
+Stept to reproduce: 
+	1. Once logged, choose a register and identify the Last Name and First Name value
+	2. Click on Update Action
+	3. Confirm the match between labels and value
+Expected Result: Get match between Table header and Add Employee form according First Name and Last Name
+Actual Result: Wrong match between First Name and Last Name labels according Table and Add Employee form.
+Browser: Chrome
+
+----------------------------------------------------------------------------------------------------------
+
+Title: Enhancement_1
+Description: UI | Login using invalid credentials
+Stept to reproduce: 
+	1. Try login to the app filling the fields with invalid credentials Username and Pass. Or empty values
+	2. Click on "Log In" button
+
+Expected Result: The system inform that the username and password are incorrect
+Actual Result: There is no a handling error according invalid credential, or the app redirected to 405 Error. 
+The user could get confused, because the app/system doesn't aware you about the responses.
+Browser: Chrome
+
+----------------------------------------------------------------------------------------------------------
+
+Title: Bug_2
+Description: UI | Update Action
+Stept to reproduce: 
+	1. Once logged, click on Update Action of any desired row/register
+	2. Look for the Header title of the form
+
+Expected Result: The form title should be "Update Employee". 
+'Add Employee' and 'Update Employee' features seems like are using the same modal.
+Actual Result: The title is "Add Employee"
+Browser: Chrome
+
+----------------------------------------------------------------------------------------------------------
+
+Title: Bug_3
+Description: UX | Update Form and Add Employee form
+Stept to reproduce: 
+	1. Once logged, click on 'Add Employee' or 'Update Action' of any desired register
+	2. Try left the fields empty.
+	3. Try exceed limit boundaries based on the data-type definition of the swagger API Doc. 
+	(e.g. 'First Name' or 'Last Name' lengh > 50 char.)
+	4. Try set 'Dependents' > int32, float, negative, letters or special char.
+	3. Click on 'Add' or 'Update button' depends that the case.
+	
+
+Expected Result:  The system inform that the fields are filled wrong, also limit them based on the data-type definition and boundaries
+on the API swagger documentation (front end).
+Actual Result: The system doesn't do nothing at UI level. The user could get confused because the system doesn't inform nothing. 
+Only can be visible by the Network inspector.
+Browser: Chrome
+
+----------------------------------------------------------------------------------------------------------
+
+Title: Bug_4 
+Description: UI | After logged off 'Add Employee' button and modal are vailable
+Stept to reproduce: 
+	1. Once the system logged off due inactivity, or after click 'Log Out', refresh the page:
+	(https://wmxrwq14uc.execute-api.us-east-1.amazonaws.com/Prod/Benefits)
+	2. Click on 'Add Employee' button
+	3. Fill the fields and send the form
+	
+Expected Result: The system should lock access of all buttons and modals of the app.
+Actual Result: The system left the 'Add Employee' and its modal available. (Although is not possible POST method)
+Browser: Chrome
+
+
+
+
+
+
+_________________________________________________________________________________________________________
+API | Findings
+
+----------------------------------------------------------------------------------------------------------
+
+Title: Bug_5 - Salary should not be mutable through PUT method
+Description: API | Incorrect Business Logic over UPDATE "Salary" value
+Stept to reproduce: 
+	1. Using Postman, send PUT request to change 'Salary' value on desired employee id
+	2. Look for the Table udpated on 'Salary' for the selected employe id
+	3. Look for the Gross Pay value
+	
+Expected Result:  The 'Salary' must be Read-Only according PUT request. 
+And 'Gross Pay' do not be dependent of the result of 'Salary/26'; Salary value must be dependent of formula result 
+'Gross Pay*26' based on the business needs and business rules.
+Actual Result: 'Salary' can be updated from PUT request, and 'Gross Pay' value is dependent of formula 'Salary/26'.
+Browser: Chrome
+
+
+----------------------------------------------------------------------------------------------------------
+
+Title: Bug_6 - After Deletion request there is a API backend bug.
+Description: API | After DEL method, the object id can be GET as 200 and simulate a "POST" method in a wrong way if use PUT req.
+Stept to reproduce: 
+	1. Using Postman, send DELETE request to desired id register.
+	2. Once the 200 confirmation, send a GET or PUT request for the same id object. 
+	If use PUT method, include 'firstname' and 'lastname' variables as well.
+	3. Look for the confirmarion response.
+	
+Expected Result:  A 404 response "Not found" 
+Actual Result: For GET method, the response is 200. 
+For PUT request the system create a new object simulating a POST method in wrong way, 
+due 'Salary' and 'Gross Pay' are set as "0.00"; afecting the business logic.
+Browser: Chrome
